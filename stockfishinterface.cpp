@@ -1,5 +1,7 @@
 #include "stockfishinterface.h"
+#include <QCoreApplication>
 #include <QDebug>
+#include <QDir>
 #include <QFileInfo>
 #include <QProcess>
 
@@ -24,9 +26,10 @@ Stockfish::~Stockfish() {
 void Stockfish::startStockfish() {
     QString stockfishPath;
 #if defined(Q_OS_WIN)
-    stockfishPath = "D:/C++/20.06.2024/MyChessProject/stockfish-windows-x86-64-sse41-popcnt.exe"; // Шлях до Stockfish для Windows
+    stockfishPath = QDir(QCoreApplication::applicationDirPath())
+                        .filePath("stockfish-windows-x86-64-sse41-popcnt.exe");
 #elif defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
-    stockfishPath = QDir::currentPath() + "/Stockfish/stockfish"; // Шлях до Stockfish для Linux або MacOS
+    stockfishPath = QDir(QCoreApplication::applicationDirPath()).filePath("stockfish/stockfish");
 #else
 #error "Unsupported platform" // Повідомлення про непідтримувану платформу
 #endif

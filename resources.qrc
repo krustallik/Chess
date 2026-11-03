@@ -13,6 +13,5 @@
         <file>white_pawn.png</file>
         <file>white_queen.png</file>
         <file>white_rook.png</file>
-        <file>stockfish-windows-x86-64-sse41-popcnt.exe</file>
     </qresource>
 </RCC>

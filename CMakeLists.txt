@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.22)
 
 project(MyChessProject VERSION 0.1 LANGUAGES CXX)
 
@@ -33,7 +33,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         resources.qrc
         chessgame.h
         chessgame.cpp
-        ui_mainmenu.h
         figureStates.cpp
         position.h
         stockfishinterface.cpp stockfishinterface.h
@@ -60,6 +59,15 @@ else()
 endif()
 
 target_link_libraries(MyChessProject PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+
+if(WIN32)
+    add_custom_command(TARGET MyChessProject POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/stockfish-windows-x86-64-sse41-popcnt.exe"
+            "$<TARGET_FILE_DIR:MyChessProject>/stockfish-windows-x86-64-sse41-popcnt.exe"
+        COMMENT "Copying the bundled Stockfish engine beside the application"
+    )
+endif()
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

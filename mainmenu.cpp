@@ -40,8 +40,6 @@ MainMenu::MainMenu(QWidget *parent) :
     ui->playerVsBotButton->setStyleSheet(buttonStyle);
     ui->playerVsPlayerButton->setStyleSheet(buttonStyle);
 
-    connect(ui->playerVsBotButton, &QPushButton::clicked, this, &MainMenu::on_playerVsBotButton_clicked);
-    connect(ui->playerVsPlayerButton, &QPushButton::clicked, this, &MainMenu::on_playerVsPlayerButton_clicked);
 }
 
 MainMenu::~MainMenu()

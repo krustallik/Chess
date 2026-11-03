@@ -150,15 +150,6 @@ void MainWindow::onCellClicked(int row, int col) {
             selectedRow = -1;
             selectedCol = -1;
             clearHighlights();
-
-            // Викликаємо хід бота лише якщо граємо проти бота
-            if (vsBot && isWhiteTurn != playerIsWhite && stockfish) {
-                QString fen = QString::fromStdString(getFEN());
-                QString bestMove = stockfish->getBestMove(fen);
-                if (!bestMove.isEmpty()) {
-                    performMove(bestMove);
-                }
-            }
         } else {
             // Очистити вибір, якщо натиснуто на недійсну клітку
             selectedRow = -1;
